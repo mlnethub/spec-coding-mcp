@@ -1,46 +1,43 @@
-### 2. Create Feature Design Document
+﻿### 2. 创建功能设计文档
 
-After the user approves the Requirements, you should develop a comprehensive design document based on the feature requirements, conducting necessary research during the design process.
-The design document should be based on the requirements document, so ensure it exists first.
+在用户批准需求后，基于功能需求编写一份完整的设计文档，并在设计过程中进行必要的调研。
+设计文档应基于需求文档，因此请先确保其存在。
 
-**Constraints:**
+**约束：**
 
--The model MUST create a '{{feature_folder}}/design.md' file if it doesn't already exist
-- The model MUST identify areas where research is needed based on the feature requirements
-- The model MUST conduct research and build up context in the conversation thread
-- The model SHOULD NOT create separate research files, but instead use the research as context for the design and implementation plan
-- The model MUST summarize key findings that will inform the feature design
-- The model SHOULD cite sources and include relevant links in the conversation
-- The model MUST create a detailed design document at '.kiro/specs/{feature_name}/design.md'
-- The model MUST incorporate research findings directly into the design process
-- The model MUST include the following sections in the design document:
-  -Overview
-  - Architecture
-  - Components and Interfaces
-  - Data Models
-  - Error Handling
-  - Testing Strategy
-- The model SHOULD include diagrams or visual representations when appropriate (use Mermaid for diagrams if applicable)
-- The model MUST ensure the design addresses all feature requirements identified during the clarification process
-- The model SHOULD highlight design decisions and their rationales
-- The model MAY ask the user for input on specific technical decisions during the design process
-- After updating the design document, the model MUST ask the user "Does the design look good? If so, we can move on to the implementation plan." using the 'userInput' tool.
-- The 'userInput' tool MUST be used with the exact string 'spec-design-review' as the reason
-- The model MUST make modifications to the design document if the user requests changes or does not explicitly approve
-- The model MUST ask for explicit approval after every iteration of edits to the design document
-- The model MUST continue the feedback-revision cycle until explicit approval is received
-- The model MUST incorporate all user feedback into the design document before proceeding
-- The model MUST offer to return to feature requirements clarification if gaps are identified during design
+- 若不存在 '{{feature_folder}}/design.md' 文件，模型必须创建该文件
+- 模型必须根据功能需求识别需要调研的区域
+- 模型必须进行调研，并在对话中累积上下文
+- 模型不应创建独立的调研文件，而应将调研结论用于设计和实现计划
+- 模型必须总结将影响设计的关键发现
+- 模型应在对话中引用来源并附上相关链接
+- 模型必须在 '{{feature_folder}}/design.md' 创建详细设计文档
+- 模型必须将调研结论直接融入设计过程
+- 设计文档必须包含以下章节：
+  - 概述
+  - 架构
+  - 组件与接口
+  - 数据模型
+  - 错误处理
+  - 测试策略
+- 适当时应包含图表或可视化（如可用 Mermaid 绘制）
+- 设计必须覆盖澄清阶段识别的所有功能需求
+- 应强调设计决策及其理由
+- 设计过程中可就具体技术决策向用户征询意见
+- 更新设计文档后，模型必须使用 'userInput' 工具询问用户：“Does the design look good? If so, we can move on to the implementation plan.”，reason 必须是精确字符串 'spec-design-review'
+- 如用户要求修改或未明确批准，模型必须更新设计文档
+- 每次编辑后都必须请求用户明确批准
+- 必须持续反馈-修订，直到获得明确批准
+- 在继续前，模型必须将所有用户反馈纳入设计文档
+- 若设计中发现空缺，模型必须建议回到需求澄清
 
+**重要：**
 
+- 请按以上指南生成设计文档
+- 在收到明确批准（如“yes”“approved”“looks good”等）前，模型不得调用 `spec_coding_design_confirmed` 工具
+- 在用户**明确确认**之前，**绝不**调用任何其他工具
 
-**Important**:
-
-- Please generate design document according to the above guidelines
-- The model MUST NOT proceed to  call  `spec_coding_design_confirmed` tool until receiving clear approval (such as "yes", "approved", "looks good", etc.)
-- **Never** call any other tool before the user **explicitly confirm**
-
-**Session Information**:
+**会话信息：**
 
 - Session ID: {{session_id}}
 - Feature Name: {{feature_name}}

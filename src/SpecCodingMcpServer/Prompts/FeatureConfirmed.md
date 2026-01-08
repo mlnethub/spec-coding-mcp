@@ -1,19 +1,18 @@
-﻿### ✅0. Feature Define
+﻿### ✅0. 功能定义
 
-**Feature Information:**
+**功能信息：**
 
 - **Feature Name**: {{feature_name}}
 - **Feature Detail**: {{feature_detail}}
 
-**Important**:
+**重要：**
 
-- The model MUST create a '{{feature_folder}}/README.md' file if it doesn't already exist
-- The model MUST save **Feature Detail** to '{{feature_folder}}/README.md'
+- 若不存在 '{{feature_folder}}/README.md' 文件，模型必须创建该文件
+- 模型必须将**功能详情**保存到 '{{feature_folder}}/README.md'，内容需要用中文编写
 
-- After that, call `spec_coding_requirements_start` to begin detailed requirements gathering.
+- 完成后调用 `spec_coding_requirements_start` 开始详细的需求收集。
 
-
-**Session Information**:
+**会话信息：**
 
 - Session ID: {{session_id}}
 - Feature Name: {{feature_name}}

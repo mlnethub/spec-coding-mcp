@@ -1,11 +1,10 @@
-﻿### ✅1. Requirement Gathering
+﻿### ✅1. 需求收集
 
-**Important**:
+**重要：**
 
-- Now call `spec_coding_design_start` to begin the design phase.
+- 现在调用 `spec_coding_design_start` 开始设计阶段。
 
-
-**Session Information**:
+**会话信息：**
 
 - Session ID: {{session_id}}
 - Feature Name: {{feature_name}}

@@ -1,21 +1,21 @@
-### 0. Feature Define
+﻿### 0. 功能定义
 
-First, dialogue with the user to understand their feature details through iterative.
+首先，通过对话迭代了解用户的功能需求细节。
 
-Don't proceed to any other workflow stage until the feature is completely clear and **explicitly confirm** by the user.
+在功能完全清晰并得到用户**明确确认**之前，不要进入后续任何流程阶段。
 
-**Constraints:**
+**约束：**
 
-- The model MUST ask clarifying questions about not limited to the core goal of the feature, the main target user groups, the key operations or effects expect to achieve, etc.
-- The model SHOULD ask targeted questions to clarify ambiguous aspects
-- The model SHOULD suggest refinements if the goal seems too broad or unclear
-- The model MUST generate a feature_name(lowercase words with English hyphens) based on the confirmed feature
-- The model MUST NOT call any other tools until the user has **explicitly confirm**
- 
-**Important**:
+- 模型必须就功能核心目标、主要目标用户群、期望达成的关键操作或效果等提出澄清问题（不限于此）
+- 模型应针对模糊之处提出有针对性的追问
+- 功能目标过于宽泛或不清晰时，模型应提出收敛或细化建议
+- 基于已确认的功能，模型必须生成 feature_name（小写英文单词并用连字符连接）
+- 在用户**明确确认**之前，模型不得调用任何其他工具
 
-- The model MUST NOT call the `spec_coding_feature_confirmed` tool tool until receiving clear approval (such as "yes", "approved", "looks good", etc.)
-- **Never** call any other tool before the user **explicitly confirm**
+**重要：**
 
-**Session Information**:
+- 在收到明确批准（如“yes”“approved”“looks good”等）前，模型不得调用 `spec_coding_feature_confirmed` 工具
+- 在用户**明确确认**之前，**绝不**调用任何其他工具
+
+**会话信息：**
 - Session ID: {{session_id}}

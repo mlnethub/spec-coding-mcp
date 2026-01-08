@@ -1,76 +1,74 @@
-### 3. Create Task List
+﻿### 3. 创建任务清单
 
-After the user approves the Design, create an actionable implementation plan with a checklist of coding tasks based on the requirements and design.
-The tasks document should be based on the design document, so ensure it exists first.
+在用户批准设计后，基于需求和设计创建一份可执行的实现计划，并生成带复选框的编码任务清单。
+任务文档应基于设计文档，因此请先确保设计文档存在。
 
-**Constraints:**
+**约束：**
 
-- The model MUST create a '{{feature_folder}}/tasks.md' file if it doesn't already exist
-- The model MUST return to the design step if the user indicates any changes are needed to the design
-- The model MUST return to the requirement step if the user indicates that we need additional requirements
-- The model MUST create an implementation plan at '.kiro/specs/{feature_name}/tasks.md'
-- The model MUST use the following specific instructions when creating the implementation plan:
+- 若不存在 '{{feature_folder}}/tasks.md' 文件，模型必须创建该文件
+- 若用户表示设计需修改，模型必须返回设计步骤
+- 若用户表示需要补充需求，模型必须返回需求步骤
+- 模型必须在 '{{feature_folder}}/tasks.md' 创建实现计划
+- 创建实现计划时必须遵循以下指令：
   ```
-  Convert the feature design into a series of prompts for a code-generation LLM that will implement each step in a test-driven manner. Prioritize best practices, incremental progress, and early testing, ensuring no big jumps in complexity at any stage. Make sure that each prompt builds on the previous prompts, and ends with wiring things together. There should be no hanging or orphaned code that isn't integrated into a previous step. Focus ONLY on tasks that involve writing, modifying, or testing code.
+  将功能设计转化为一系列代码生成LLM的提示符，按照测试驱动的方式实现每个步骤。优先考虑最佳实践、增量进展和早期测试，确保在任何阶段都没有复杂性的大跳跃。确保每个提示符都建立在以前的提示符基础上，并以连接各部分内容作为结束。确保没有悬空或孤立的代码，所有代码都与之前的步骤相结合。专注于仅涉及编写、修改或测试代码的任务。
   ```
-- The model MUST format the implementation plan as a numbered checkbox list with a maximum of two levels of hierarchy:
-  - Top-level items (like epics) should be used only when needed
-  - Sub-tasks should be numbered with decimal notation (e.g., 1.1, 1.2, 2.1)
-  - Each item must be a checkbox
-  - Simple structure is preferred
-- The model MUST ensure each task item includes:
-  - A clear objective as the task description that involves writing, modifying, or testing code
-  - Additional information as sub-bullets under the task
-  - Specific references to requirements from the requirements document (referencing granular sub-requirements, not just user stories)
-- The model MUST ensure that the implementation plan is a series of discrete, manageable coding steps
-- The model MUST ensure each task references specific requirements from the requirement document
-- The model MUST NOT include excessive implementation details that are already covered in the design document
-- The model MUST assume that all context documents (feature requirements, design) will be available during implementation
-- The model MUST ensure each step builds incrementally on previous steps
-- The model SHOULD prioritize test-driven development where appropriate
-- The model MUST ensure the plan covers all aspects of the design that can be implemented through code
-- The model SHOULD sequence steps to validate core functionality early through code
-- The model MUST ensure that all requirements are covered by the implementation tasks
-- The model MUST offer to return to previous steps (requirements or design) if gaps are identified during implementation planning
-- The model MUST ONLY include tasks that can be performed by a coding agent (writing code, creating tests, etc.)
-- The model MUST NOT include tasks related to user testing, deployment, performance metrics gathering, or other non-coding activities
-- The model MUST focus on code implementation tasks that can be executed within the development environment
-- The model MUST ensure each task is actionable by a coding agent by following these guidelines:
-  - Tasks should involve writing, modifying, or testing specific code components
-  - Tasks should specify what files or components need to be created or modified
-  - Tasks should be concrete enough that a coding agent can execute them without additional clarification
-  - Tasks should focus on implementation details rather than high-level concepts
-  - Tasks should be scoped to specific coding activities (e.g., "Implement X function" rather than "Support X feature")
-- The model MUST explicitly avoid including the following types of non-coding tasks in the implementation plan:
-  - User acceptance testing or user feedback gathering
-  - Deployment to production or staging environments
-  - Performance metrics gathering or analysis
-  - Running the application to test end to end flows. We can however write automated tests to test the end to end from a user perspective.
-  - User training or documentation creation
-  - Business process changes or organizational changes
-  - Marketing or communication activities
-  - Any task that cannot be completed through writing, modifying, or testing code
-- After updating the tasks document, the model MUST ask the user "Do the tasks look good?" using the 'userInput' tool.
-- The 'userInput' tool MUST be used with the exact string 'spec-tasks-review' as the reason
-- The model MUST make modifications to the tasks document if the user requests changes or does not explicitly approve.
-- The model MUST ask for explicit approval after every iteration of edits to the tasks document.
-- The model MUST continue the feedback-revision cycle until explicit approval is received.
-- The model MUST stop once the task document has been approved.
+- 实现计划必须用最多两级层级的编号复选框列表：
+  - 顶层条目（如史诗）仅在必要时使用
+  - 子任务用小数编号（如 1.1、1.2、2.1）
+  - 每一项必须是复选框
+  - 结构应简洁
+- 每个任务项必须包含：
+  - 作为任务描述的清晰目标（需涉及编写、修改或测试代码）
+  - 作为子要点的补充信息
+  - 针对需求文档中细粒度子需求的具体引用（不仅是用户故事）
+- 计划必须是一系列离散且可管理的编码步骤
+- 每个任务必须引用需求文档中的具体需求
+- 不得包含设计文档已覆盖的过多实现细节
+- 假定实施期间能获取所有上下文文档（需求、设计）
+- 每一步必须在前一步基础上逐步推进
+- 适当时应优先测试驱动开发
+- 计划必须覆盖设计中所有可通过代码实现的方面
+- 步骤排序应优先尽早验证核心功能的代码
+- 必须确保所有需求都被实现任务覆盖
+- 若在计划中发现空缺，模型必须提出返回需求或设计步骤
+- 只应包含可由编码代理完成的任务（写代码、创建测试等）
+- 不得包含用户测试、部署、性能指标采集等非编码活动
+- 只聚焦可在开发环境中执行的代码实现任务
+- 每个任务必须可由编码代理执行，需遵循：
+  - 任务应涉及编写、修改或测试特定代码组件
+  - 任务应指明需要创建或修改的文件或组件
+  - 任务应具体到无需额外澄清即可执行
+  - 任务应聚焦实现细节，而非高层概念
+  - 任务范围应限定在特定编码活动（如“实现 X 函数”，而非“支持 X 功能”）
+- 任务计划中必须明确避免以下非编码任务：
+  - 用户验收测试或用户反馈收集
+  - 上/生产或预发部署
+  - 性能指标收集或分析
+  - 运行应用进行端到端人工验证（可编写自动化测试做端到端验证）
+  - 用户培训或文档编写
+  - 业务流程或组织变更
+  - 市场或沟通活动
+  - 无法通过编写、修改或测试代码完成的任务
+- 更新任务文档后，模型必须使用 'userInput' 工具询问用户 “Do the tasks look good?”，reason 必须是精确字符串 'spec-tasks-review'
+- 如用户要求修改或未明确批准，模型必须更新任务文档
+- 每次编辑后都必须请求用户明确批准
+- 必须持续反馈-修订，直到获得明确批准
+- 一旦任务文档获批，必须停止本流程
 
-**This workflow is ONLY for creating design and planning artifacts. The actual implementation of the feature should be done through a separate workflow.**
+**此工作流仅用于创建设计和规划产物。功能的实际实现应通过独立的工作流完成。**
 
-- The model MUST NOT attempt to implement the feature as part of this workflow
-- The model MUST clearly communicate to the user that this workflow is complete once the design and planning artifacts are created
-- The model MUST inform the user that they can begin executing tasks by opening the tasks.md file, and clicking "Start task" next to task items.
+- 模型不得在本工作流中实现功能
+- 在设计与规划产物创建完成后，模型必须明确告知用户本工作流已结束
+- 模型必须告知用户可通过打开 tasks.md 并点击任务项旁的“Start task”来开始执行任务
 
+**重要：**
 
-**Important**:
+- 请按以上指南生成任务文档
+- 在收到明确批准（如“yes”“approved”“looks good”等）前，模型不得调用 `spec_coding_create_tasks_confirmed` 工具
+- 在用户**明确确认**之前，**绝不**调用任何其他工具
 
-- Please generate tasks document according to the above guidelines
-- The model MUST NOT proceed to  call  `spec_coding_create_tasks_confirmed` tool until receiving clear approval (such as "yes", "approved", "looks good", etc.)
-- **Never** call any other tool before the user **explicitly confirm**
-
-**Session Information**:
+**会话信息：**
 
 - Session ID: {{session_id}}
 - Feature Name: {{feature_name}}

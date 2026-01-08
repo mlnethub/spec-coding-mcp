@@ -1,11 +1,10 @@
-﻿### ✅2. Create Feature Design Document
+﻿### ✅2. 创建功能设计文档
 
-**Important**:
+**重要：**
 
-- Now call `spec_coding_create_tasks_start` to begin the task phase.
+- 现在调用 `spec_coding_create_tasks_start` 开始任务阶段。
 
-
-**Session Information**:
+**会话信息：**
 
 - Session ID: {{session_id}}
 - Feature Name: {{feature_name}}
